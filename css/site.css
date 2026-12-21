@@ -124,7 +124,7 @@ section { position: relative; overflow: hidden; scroll-margin-top: var(--nav); }
 .btn.line:hover { color: var(--wine); }
 .btn.line:hover::before { opacity: 1; }
 .portrait { position: relative; width: min(100%, 540px); justify-self: center; aspect-ratio: 540 / 622; }
-.portrait .notes { font-family: var(--pen); font-size: 16.5px; }
+.portrait .notes { font-family: var(--pen); font-size: 13px; }
 .portrait svg { position: relative; display: block; width: 100%; height: 100%; overflow: visible; }
 .portrait .stuck { filter: drop-shadow(0 3px 3px rgba(5, 12, 20, .45)); }
 
@@ -262,7 +262,7 @@ section { position: relative; overflow: hidden; scroll-margin-top: var(--nav); }
   .contact .links a { padding: 9px 11px; font-size: 15px; line-height: 20px; }
   .pick { justify-content: space-between; max-width: 420px; gap: 8px; }
 }
-@media (max-width: 440px) { .portrait .notes { font-size: 20px; } .hero .hero-role { max-width: 16ch; line-height: var(--row); text-align: right; } }      /* two lines, clear of the bookmark */
+@media (max-width: 440px) { .portrait .notes { font-size: 17px; transform: translateX(-20px); } .hero .hero-role { max-width: 16ch; line-height: var(--row); text-align: right; } }      /* two lines, clear of the bookmark */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
