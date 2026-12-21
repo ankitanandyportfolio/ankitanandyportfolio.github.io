@@ -185,7 +185,7 @@ section { position: relative; overflow: hidden; scroll-margin-top: var(--nav); }
 .contact .links a:nth-child(2)::after { rotate: -.8deg; }
 .contact .links a:hover { transform: translateY(-3px); rotate: -1.2deg; }
 .contact .fine { margin: auto 0 0; padding-top: 350px; width: 100%; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 24px; font-size: 15px; }
-.contact .fine a, .contact .fine button { font: inherit; font-family: var(--pen); color: inherit; border: 0; padding: 0; cursor: pointer; text-decoration: none; background: var(--stroke-cream) 0 100% / 100% 7px no-repeat; }
+.contact .fine a { font-family: var(--pen); text-decoration: none; background: var(--stroke-cream) 0 100% / 100% 7px no-repeat; }
 .contact h2 em { color: var(--sky); }
 
 /* ---------- The clasp: a strap on the right edge of every page, with a heart for its button ---------- */
@@ -263,7 +263,7 @@ section { position: relative; overflow: hidden; scroll-margin-top: var(--nav); }
   .pick { justify-content: space-between; max-width: 420px; gap: 8px; }
 }
 @media (max-width: 440px) { .portrait .notes { font-size: 17px; transform: translateX(-20px); } .hero .hero-role { max-width: 16ch; line-height: var(--row); text-align: right; } }      /* two lines, clear of the bookmark */
-/* "Stop the motion" at the bottom of the page */
+/* ?still, for checking (the script at the top of index.html) */
 html.still { scroll-behavior: auto; }
 .still *, .still *::before, .still *::after { animation: none !important; transition: none !important; }
 .js.still .reveal { opacity: 1; transform: none; }

@@ -16,7 +16,7 @@ window.WORD = [{"h":1230,"letters":[{"ch":"P","w":663,"d":"M21 930Q21 913 21 896
 (function () {
   'use strict';
   var html = document.documentElement, TAU = Math.PI * 2;
-  var REDUCED = html.classList.contains('still');              // only if the visitor asked for it (the script at the top of index.html)
+  var REDUCED = html.classList.contains('still');              // only with ?still, for checking (the script at the top of index.html)
   var DPR = Math.min(window.devicePixelRatio || 1, 2);
   var WINE = '#6B2138', NAVY = '#15293A', CREAM = '#F4E7D7', SKY = '#B7D9FE';
 
@@ -622,12 +622,6 @@ window.WORD = [{"h":1230,"letters":[{"ch":"P","w":663,"d":"M21 930Q21 913 21 896
   }
   if (window.IntersectionObserver) new IntersectionObserver(function (e) { if (!e[e.length - 1].isIntersecting) live = 0; }).observe(lcv);      // come back to it and it is drawn again
   AN.whileVisible(box, connect);
-  // "Stop the motion": for anyone who gets dizzy; remembered on this device
-  var stillBtn = $('#stillBtn'); stillBtn.textContent = REDUCED ? 'Start the motion' : 'Stop the motion';
-  stillBtn.addEventListener('click', function () {
-    try { if (REDUCED) localStorage.removeItem('an_still'); else localStorage.setItem('an_still', '1'); } catch (e) {}
-    location.href = location.pathname + '?nosplash=1' + (REDUCED ? '' : '&still=1') + '#contact';
-  });
   AN.contact = { seek: function (s, stop) { live = s; held = stop; } };                               // for checking a moment
 
 })();

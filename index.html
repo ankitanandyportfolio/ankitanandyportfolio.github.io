@@ -8,18 +8,18 @@
 <meta name="theme-color" content="#6B2138">
 <!-- Runs before first paint.
      Motion: this is a motion designer's portfolio, so it moves on every device. Many laptops have Windows' "animation effects" switched off to save battery, and that must not freeze the page.
-     Someone who wants it still uses "Stop the motion" at the bottom of the page (or ?still); that adds the class "still".
+     ?still holds everything still, for checking.
      Splash: plays every time the portfolio is opened or refreshed, and starts at Home. Only coming back from a project page skips it (js/splash.js marks that). ?splash=1 replays it, ?nosplash=1 skips it -->
-<script>(function(){var h=document.documentElement,s=location.search,n=(performance.getEntriesByType('navigation')[0]||{}).type,away=0,still=0;h.classList.add('js');
-try{away=sessionStorage.getItem('an_away');sessionStorage.removeItem('an_away');still=localStorage.getItem('an_still')}catch(e){}
-if(still||/[?&]still/.test(s))h.classList.add('still');
+<script>(function(){var h=document.documentElement,s=location.search,n=(performance.getEntriesByType('navigation')[0]||{}).type,away=0;h.classList.add('js');
+try{away=sessionStorage.getItem('an_away');sessionStorage.removeItem('an_away');}catch(e){}
+if(/[?&]still/.test(s))h.classList.add('still');
 var back=away&&(n==='back_forward'||(n!=='reload'&&document.referrer.indexOf(location.origin+'/')===0));
 if((!back||/[?&]splash/.test(s))&&!/[?&]nosplash/.test(s)){h.classList.add('splash-on');if(n==='reload'){history.scrollRestoration='manual';if(location.hash)history.replaceState(null,'',location.pathname+s)}}})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="preload" href="fonts/ankita-pen.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/portfolio.css?v=b8063a17">
+<link rel="stylesheet" href="css/portfolio.css?v=7fd581a1">
 </head>
 <body>
 
@@ -165,7 +165,7 @@ if((!back||/[?&]splash/.test(s))&&!/[?&]nosplash/.test(s)){h.classList.add('spla
         <a href="https://github.com/ankitanandy00" target="_blank" rel="noopener">GitHub</a>
         <a href="about/Ankita-Nandy-Resume.pdf" target="_blank" rel="noopener">Resume</a>
       </div>
-      <p class="fine"><span>© 2026 Ankita Nandy</span><a href="?splash=1">Replay the intro</a><button type="button" id="stillBtn">Stop the motion</button></p>
+      <p class="fine"><span>© 2026 Ankita Nandy</span><a href="?splash=1">Replay the intro</a></p>
     </div>
   </section>
 </main>
@@ -195,6 +195,6 @@ if((!back||/[?&]splash/.test(s))&&!/[?&]nosplash/.test(s)){h.classList.add('spla
 </dialog>
 
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
-<script src="js/portfolio.js?v=32f7a58a" defer></script>
+<script src="js/portfolio.js?v=a6cdb239" defer></script>
 </body>
 </html>
