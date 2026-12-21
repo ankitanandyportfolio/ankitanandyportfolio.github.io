@@ -11,12 +11,16 @@
   var html = document.documentElement, q = new URLSearchParams(location.search);
   if (!html.classList.contains('splash-on')) return;
   var splash, opened = false, done = false, tl;
-  function open() { if (opened) return; opened = true; html.classList.add('splash-open'); dispatchEvent(new Event('splash:open')); }
+  // after a refresh the browser wants to jump back to where the page was; the splash opens on Home, so that waits (the gate in index.html turns it off)
+  var fresh = history.scrollRestoration === 'manual';
+  function top() { scrollTo({ top: 0, behavior: 'instant' }); }
+  function free() { history.scrollRestoration = 'auto'; }
+  function open() { if (opened) return; opened = true; if (fresh) top(); html.classList.add('splash-open'); dispatchEvent(new Event('splash:open')); }
   function finish() {
     if (done) return; done = true;
     if (tl) tl.kill();
     html.classList.remove('splash-on', 'splash-open'); if (splash) splash.remove();
-    try { localStorage.setItem('an_splash_diary', '1'); } catch (e) {}
+    if (fresh) { top(); if (document.readyState === 'complete') setTimeout(free, 400); else addEventListener('load', function () { setTimeout(free, 400); }); }
     dispatchEvent(new Event('splash:done'));
   }
   if (!window.gsap || !window.AN) { finish(); return; }            // never trap the visitor behind the splash

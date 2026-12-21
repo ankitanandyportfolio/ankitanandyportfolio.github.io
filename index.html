@@ -6,8 +6,10 @@
 <title>Ankita Nandy · Portfolio</title>
 <meta name="description" content="Portfolio of Ankita Nandy, a UI/UX, motion and interactive designer: launch films, Rive interactions and app design.">
 <meta name="theme-color" content="#6B2138">
-<!-- Splash gate: decides before first paint. Plays on the first visit only; ?splash=1 replays it, ?nosplash=1 skips it -->
-<script>(function(){var h=document.documentElement,s=location.search,p=false;h.classList.add('js');try{p=localStorage.getItem('an_splash_diary')==='1'}catch(e){}if((!p||/[?&]splash/.test(s))&&!/[?&]nosplash/.test(s))h.classList.add('splash-on')})();</script>
+<!-- Splash gate: decides before first paint. Plays every time the portfolio is opened or refreshed, and always starts at Home.
+     Not when someone comes back from a project page: they go straight to where they were. ?splash=1 replays it, ?nosplash=1 skips it -->
+<script>(function(){var h=document.documentElement,s=location.search,n=(performance.getEntriesByType('navigation')[0]||{}).type,back=n==='back_forward'||(n!=='reload'&&document.referrer.indexOf(location.origin+'/')===0);h.classList.add('js');
+if((!back||/[?&]splash/.test(s))&&!/[?&]nosplash/.test(s)){h.classList.add('splash-on');if(n==='reload'){history.scrollRestoration='manual';if(location.hash)history.replaceState(null,'',location.pathname+s)}}})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
