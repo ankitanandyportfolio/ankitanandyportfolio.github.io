@@ -967,7 +967,7 @@ window.PROJECTS = [
   },
   {
     id: 'cheffest', cat: 'motion',
-    title: 'Cheffest: Toy World Brand Film',
+    title: 'Cheffest: Promo Film for a Food Delivery App',
     line: 'A food delivery story rebuilt as a hyper-real miniature toy world.',
     tools: ['After Effects', '3D assets'], format: '15 s · 16:9',
     still: 'media/cheffest.webp',
@@ -980,7 +980,7 @@ window.PROJECTS = [
   },
   {
     id: 'dot-key', cat: 'motion',
-    title: 'Dot & Key SPF 50+: Find Your Sun',
+    title: 'Dot & Key SPF 50+: Find Your Perfect Sunscreen',
     line: 'A bright, juicy vertical product film built for Reels and Stories.',
     tools: ['After Effects', '3D renders'], format: '15 s · 9:16',
     still: 'media/dot-key.webp',
