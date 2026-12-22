@@ -697,8 +697,10 @@ window.WORD = [{"h":1230,"letters":[{"ch":"P","w":663,"d":"M21 930Q21 913 21 896
     ['M-10 352C50 378 100 372 160 356S262 344 320 372V440H-10Z', 'M-10 384C50 404 130 376 190 392S280 404 320 380V440H-10Z']
   ];
   var W = 'M0 420V150A150 150 0 0 1 300 150V420Z';
-  arch.innerHTML = '<svg viewBox="0 0 300 420"><defs><clipPath id="archClip"><path d="' + W + '"/></clipPath></defs><g filter="url(#hand)"><g clip-path="url(#archClip)"><g class="sky">' +
-    '<g class="half"><rect x="-700" y="-700" width="1700" height="1101"/></g><g class="half" transform="rotate(180 150 400)"><rect x="-700" y="-700" width="1700" height="1101"/></g></g>' +
+  arch.innerHTML = '<svg viewBox="0 0 300 420"><defs><clipPath id="archClip"><path d="' + W + '"/></clipPath>' +
+    // the same hand-drawn wobble as #hand in index.html, but only over the arch: the turning sky is far bigger than what shows, and Safari would work out the wobble for all of it
+    '<filter id="archHand" filterUnits="userSpaceOnUse" x="-14" y="-14" width="328" height="456" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".02" numOctaves="1" seed="4" result="shake"/><feDisplacementMap in="SourceGraphic" in2="shake" scale="5.5" xChannelSelector="R" yChannelSelector="G"/></filter></defs><g filter="url(#archHand)"><g clip-path="url(#archClip)"><g class="sky">' +
+    '<g class="half"><rect x="-700" y="-700" width="1700" height="1101" fill="' + SCENES[0].bg + '"/></g><g class="half" transform="rotate(180 150 400)"><rect x="-700" y="-700" width="1700" height="1101" fill="' + SCENES[1].bg + '"/></g></g>' +
     HILLS.map(function (h) { return '<g class="land">' + h.map(function (d) { return '<path d="' + d + '"/>'; }).join('') + '</g>'; }).join('') + '</g><path d="M-7 426V149A157 157 0 0 1 307 151L306 427L-9 425" fill="none" stroke="' + NAVY + '" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g><g class="store" visibility="hidden">' + SCENES.map(function (s) { return '<g class="scene">' + s.art + '</g>'; }).join('') + '</g></svg>';
   var groups = $$('.scene', arch), halves = $$('.half', arch), store = $('.store', arch), lands = $$('.land', arch), sky = $('.sky', arch);
 
@@ -831,7 +833,7 @@ window.WORD = [{"h":1230,"letters":[{"ch":"P","w":663,"d":"M21 930Q21 913 21 896
     function at(p) { var f = Math.max(0, Math.min(1, p)) * n, i = Math.min(n - 1, Math.floor(f)), a = way[i], b = way[i + 1]; f -= i; return [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f]; }
     box.className = 'flight'; box.setAttribute('aria-hidden', 'true');
     var LEAF = 'M108 248C110 210 138 190 174 196C174 234 148 252 108 248Z';
-    box.innerHTML = '<svg><g filter="url(#hand)"><g class="far"><path fill="' + NAVY + '" d="' + LEAF + '"/></g><path class="legs" d="M142 262V293M160 254V294" fill="none" stroke="' + NAVY + '" stroke-width="4" stroke-linecap="round"/><g class="edge" stroke="' + SKY + '" stroke-width="0" stroke-linejoin="round"><path fill="' + NAVY + '" d="M204 164L234 178L207 190Z"/><path fill="' + WINE + '" d="' + BIRD + '"/></g><path fill="url(#marker)" d="' + BIRD + '"/>' +
+    box.innerHTML = '<svg><g filter="url(#hand)"><g class="far"><path fill="' + NAVY + '" d="' + LEAF + '"/></g><path class="legs" d="M142 262V293M160 254V294" fill="none" stroke="' + NAVY + '" stroke-width="4" stroke-linecap="round"/><g class="edge" stroke="' + SKY + '" stroke-width="0" stroke-linejoin="round"><path fill="' + NAVY + '" d="M204 164L234 178L207 190Z"/><path fill="' + WINE + '" d="' + BIRD + '"/></g>' +
       '<g class="near"><path class="rim" fill="' + SKY + '" stroke="' + WINE + '" stroke-width="0" stroke-linejoin="round" d="' + LEAF + '"/></g><circle cx="184" cy="168" r="8" fill="' + CREAM + '"/><circle cx="186" cy="168" r="4" fill="' + NAVY + '"/></g></svg>';
     document.body.appendChild(box);
     var g = $('g', box), near = $('.near', box), far = $('.far', box), legs = $('.legs', box), edge = $('.edge', box), rim = $('.rim', box), run = { p: 0 }, last = 0, beat = 0, tilt = 0, work = 1;

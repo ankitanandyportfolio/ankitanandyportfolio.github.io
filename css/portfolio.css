@@ -130,6 +130,9 @@ section { position: relative; overflow: hidden; scroll-margin-top: var(--nav); }
 
 /* ---------- What I can do ---------- */
 .can { background: var(--sky); color: var(--navy); padding: clamp(90px, 14vh, 150px) 0; overflow: hidden; }
+/* on a tall or big screen a page is never shorter than the screen, and its writing sits in the middle: no strip of the next page below it */
+.about, .can { min-height: calc(100svh - var(--nav)); display: flex; flex-direction: column; justify-content: center; }
+.about > .wrap, .can > .wrap { width: 100%; }
 .can .wrap { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: clamp(36px, 6vh, 60px) clamp(40px, 6vw, 100px); align-items: center; }
 .can h2 { grid-column: 1 / -1; color: var(--navy); font-size: clamp(34px, 5.2vw, 76px); }
 .can h2 em { color: var(--wine); }
@@ -176,7 +179,7 @@ section { position: relative; overflow: hidden; scroll-margin-top: var(--nav); }
 /* ---------- Contact ---------- */
 .contact { background: var(--wine); color: var(--cream); min-height: calc(100svh - var(--nav)); display: flex; flex-direction: column; padding: clamp(70px, 13vh, 140px) 0 26px; }
 .contact > .wrap { flex: 1; width: 100%; display: flex; flex-direction: column; align-items: flex-start; }
-.contact h2 { font-size: clamp(36px, 6vw, 90px); margin-bottom: .4em; }
+.contact h2 { font-size: clamp(36px, 6vw, 84px); margin-bottom: .4em; }
 .contact canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .contact .mail { font-size: clamp(18px, 2.1vw, 30px); font-weight: 500; letter-spacing: -.02em; text-decoration: none; background: var(--stroke-cream) 0 100% / 100% 8px no-repeat; padding-bottom: 3px; transition: background-size .6s var(--ease); }
 .contact .mail:hover { background-size: 0 8px; }
