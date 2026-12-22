@@ -630,7 +630,7 @@ window.WORD = [{"h":1230,"letters":[{"ch":"P","w":663,"d":"M21 930Q21 913 21 896
 /* ==========================================================================
    What I can do: four pieces of work rise and set behind the hills like the sun and the moon.
    A layout puts itself together, a graph gets its curve, a state machine runs on its timeline,
-   and the pen tool draws a bird, which then flies off the page.
+   and a pencil sketches a bird, which is painted and then flies off the page.
    The logos are not in the scenes: they come in beside the bold line, and on the buttons below it.
    Needs hero.js (window.AN) and GSAP 3.
    ========================================================================== */
@@ -659,7 +659,7 @@ window.WORD = [{"h":1230,"letters":[{"ch":"P","w":663,"d":"M21 930Q21 913 21 896
     [WINE, block(155, 226, 79, 62, 12, 31, 12, 12)],
     [SKY, block(66, 298, 108, 24, 12, 12, 12, 12)]
   ], LOW = block(176, 254, 79, 62, 12, 31, 12, 12);
-  var NODES = [[70, 268], [140, 150], [210, 178]], BIRD = 'M70 268C100 258 96 180 140 150C170 130 208 144 210 178C212 236 168 276 70 268Z';
+  var BIRD = 'M70 268C100 258 96 180 140 150C170 130 208 144 210 178C212 236 168 276 70 268Z';
 
   var SCENES = [
     { bg: CREAM, hills: [WINE, NAVY], art:
@@ -687,10 +687,11 @@ window.WORD = [{"h":1230,"letters":[{"ch":"P","w":663,"d":"M21 930Q21 913 21 896
       '<g class="paper"><circle class="sun" cx="106" cy="150" r="34" fill="' + SKY + '"/><g class="branch"><path d="M58 300C110 288 180 306 242 290" fill="none" stroke="' + NAVY + '" stroke-width="7" stroke-linecap="round"/><path fill="' + NAVY + '" d="M206 294C212 270 232 264 244 266C242 284 228 294 206 294Z"/></g>' +
       '<g class="bird"><path class="legs" d="M142 262V293M160 254V294" fill="none" stroke="' + NAVY + '" stroke-width="4" stroke-linecap="round"/><path class="beak" fill="' + NAVY + '" d="M204 164L234 178L207 190Z"/><path class="body" fill="' + WINE + '" d="' + BIRD + '"/>' +
       '<g class="wing"><path fill="' + SKY + '" d="M108 248C110 210 138 190 174 196C174 234 148 252 108 248Z"/></g><g class="eye"><circle cx="184" cy="168" r="8" fill="' + CREAM + '"/><circle cx="186" cy="168" r="4" fill="' + NAVY + '"/></g></g>' +
-      '<path class="ink" fill="none" stroke="' + NAVY + '" stroke-width="3.500" stroke-linecap="round" d="' + BIRD + '"/>' +
-      '<g class="nodes" stroke="' + NAVY + '" stroke-width="2"><g><path d="M42 277L100 258"/><circle cx="42" cy="277" r="4" fill="#fff"/><circle cx="100" cy="258" r="4" fill="#fff"/></g><g><path d="M108 174L172 126"/><circle cx="108" cy="174" r="4" fill="#fff"/><circle cx="172" cy="126" r="4" fill="#fff"/></g><g><path d="M209 142L211 220"/><circle cx="209" cy="142" r="4" fill="#fff"/><circle cx="211" cy="220" r="4" fill="#fff"/></g>' +
-      NODES.map(function (p) { return '<rect x="' + (p[0] - 5) + '" y="' + (p[1] - 5) + '" width="10" height="10" fill="#fff"/>'; }).join('') + '</g>' +
-      '<g class="nib"><g transform="rotate(-18)"><path d="M0 0L-13 -27Q-14 -36 -9 -42H9Q14 -36 13 -27Z" fill="' + SKY + '" stroke="' + NAVY + '" stroke-width="2.500" stroke-linejoin="round"/><path d="M0 -3V-20" stroke="' + NAVY + '" stroke-width="2"/><circle cy="-23" r="3.500" fill="' + NAVY + '"/><rect x="-10" y="-55" width="20" height="13" rx="3" fill="' + NAVY + '"/></g></g></g>' }
+      '<g fill="none" stroke="' + NAVY + '" stroke-linecap="round" stroke-linejoin="round"><path class="ink" stroke-width="2.600" opacity=".9" d="' + BIRD + '"/>' +
+      '<path class="ink" stroke-width="1.500" opacity=".45" transform="translate(2 1.500) rotate(.6 140 205)" d="' + BIRD + '"/></g>' +      // a pencil sketch: one line, and a lighter second pass beside it
+      '<g class="nib"><g><path d="M-3.200 -8L-9 -22Q-6 -19 -3 -22Q0 -19 3 -22Q6 -19 9 -22L3.200 -8Z" fill="#fff" stroke="' + NAVY + '" stroke-width="2" stroke-linejoin="round"/><path d="M0 0L-3.600 -9H3.600Z" fill="' + NAVY + '"/>' +      // a wooden pencil, its point at 0 0
+      '<rect x="-9" y="-70" width="18" height="48" fill="' + SKY + '" stroke="' + NAVY + '" stroke-width="2"/><path d="M-3 -23V-69M3 -23V-69" stroke="' + NAVY + '" stroke-width="1.200" opacity=".35"/>' +
+      '<rect x="-9.500" y="-78" width="19" height="8" rx="1.500" fill="' + NAVY + '"/><path d="M-9 -78V-85Q-9 -90 -4 -90H4Q9 -90 9 -85V-78Z" fill="' + WINE + '" stroke="' + NAVY + '" stroke-width="2" stroke-linejoin="round"/></g></g></g>' }
   ];
   var HILLS = [
     ['M-10 372C40 340 96 344 150 364S258 378 320 350V440H-10Z', 'M-10 396C60 372 120 404 190 388S290 372 320 386V440H-10Z'],
@@ -797,16 +798,19 @@ window.WORD = [{"h":1230,"letters":[{"ch":"P","w":663,"d":"M21 930Q21 913 21 896
   }
 
   function drawing(s, t) {
-    var ink = $('.ink', s), nib = $('.nib', s), len = ink.getTotalLength(), pen = { t: 0 }, nodes = $('.nodes', s), marks = $$('rect', nodes), arms = $$('g', nodes), wing = $('.wing', s), near = [0, .34, .57];
-    function move() { var p = ink.getPointAtLength(len * pen.t); nib.setAttribute('transform', 'translate(' + p.x + ' ' + p.y + ')'); ink.setAttribute('stroke-dashoffset', len * (1 - pen.t) + 1); }
-    ink.setAttribute('stroke-dasharray', len + ' ' + (len + 10)); move();
-    G.set([nib.firstChild, ink], { opacity: 0 }); G.set(marks, { scale: 0, transformOrigin: '50% 50%' }); G.set(arms, { opacity: 0 });
+    var inks = $$('.ink', s), ink = inks[0], nib = $('.nib', s), len = ink.getTotalLength(), pen = { t: 0 }, wing = $('.wing', s);
+    function move() {                                 // the point stays on the line; the hand rocks a little as it sketches
+      var p = ink.getPointAtLength(len * pen.t), echo = Math.max(0, pen.t * 1.08 - .08);
+      nib.setAttribute('transform', 'translate(' + p.x + ' ' + p.y + ')'); nib.firstChild.setAttribute('transform', 'rotate(' + (26 + 4 * Math.sin(pen.t * 47)) + ')');
+      inks[0].setAttribute('stroke-dashoffset', len * (1 - pen.t) + 1); inks[1].setAttribute('stroke-dashoffset', len * (1 - echo) + 1);
+    }
+    inks.forEach(function (l) { l.setAttribute('stroke-dasharray', len + ' ' + (len + 10)); }); move();
+    G.set([nib.firstChild].concat(inks), { opacity: 0 });
     G.set($('.body', s), { svgOrigin: '140 205', scale: 0 }); G.set([$('.beak', s)], { svgOrigin: '204 178', scale: 0 }); G.set($('.eye', s), { svgOrigin: '184 168', scale: 0 }); G.set(wing, { svgOrigin: '172 198', scale: 0 }); G.set($('.sun', s), { scale: 0, transformOrigin: '50% 50%' });
     G.set($('.branch', s), { svgOrigin: '58 300', scaleX: 0 }); G.set($('.legs', s), { svgOrigin: '150 293', scaleY: 0 }); G.set($('.bird', s), { svgOrigin: '150 290' });
-    t.to(nib.firstChild, { opacity: 1, duration: .2 }, .05).to(ink, { opacity: 1, duration: .05 }, .15)
-      .to(pen, { t: 1, duration: 1.35, ease: 'sine.inOut', onUpdate: move }, .2);                // pen tool: a point, a curve, a point
-    near.forEach(function (n, i) { var at = .2 + 1.35 * (Math.acos(1 - 2 * n) / Math.PI); t.to(marks[i], { scale: 1, duration: .3, ease: 'back.out(3)' }, at).to(arms[i], { opacity: 1, duration: .15 }, at + .05); });
-    t.to(nib.firstChild, { opacity: 0, duration: .25 }, 1.58).to(nodes, { opacity: 0, duration: .25 }, 1.60).to($('.body', s), { scale: 1, duration: .45, ease: 'back.out(1.2)' }, 1.58).to(ink, { opacity: 0, duration: .2 }, 1.83)
+    t.to(nib.firstChild, { opacity: 1, duration: .2 }, .05).to(inks[0], { opacity: .9, duration: .05 }, .15).to(inks[1], { opacity: .45, duration: .05 }, .15)
+      .to(pen, { t: 1, duration: 1.35, ease: 'sine.inOut', onUpdate: move }, .2);                // the pencil sketches the bird in one go
+    t.to(nib.firstChild, { opacity: 0, duration: .25 }, 1.58).to($('.body', s), { scale: 1, duration: .45, ease: 'back.out(1.2)' }, 1.58).to(inks, { opacity: 0, duration: .2 }, 1.83)
       .to($('.sun', s), { scale: 1, duration: .55, ease: 'back.out(1.6)' }, 1.68).to($('.branch', s), { scaleX: 1, duration: .45, ease: 'power3.out' }, 1.68).to($('.legs', s), { scaleY: 1, duration: .25 }, 1.83)
       .to(wing, { scale: 1, duration: .4, ease: 'back.out(1.8)' }, 1.83).to($('.beak', s), { scale: 1, duration: .3, ease: 'back.out(2)' }, 1.90).to($('.eye', s), { scale: 1, duration: .32, ease: 'back.out(2)' }, 1.96)
       .to($('.eye', s), { scaleY: .1, duration: .08, yoyo: true, repeat: 1 }, 2.43).to(wing, { rotation: 32, duration: .13, yoyo: true, repeat: 5, ease: 'sine.inOut' }, 2.38)
@@ -1030,8 +1034,8 @@ window.CATEGORIES = [
   { id: 'featured',      label: 'featured',      blurb: 'A few favourites to start with: motion, interaction and UI.' },
   { id: 'motion',        label: 'motion',        blurb: 'Launch films and brand ads, built frame by frame in After Effects.' },
   { id: 'interactivity', label: 'interactivity', blurb: 'Characters and UI that react to you, built with Rive state machines.' },
-  { id: 'ui-ux',         label: 'ui / ux',       blurb: 'App flows designed and prototyped in Figma.' },
-  { id: 'playground',    label: 'playground',    blurb: 'Illustration and experiments, the fun side projects.' }
+  { id: 'ui-ux',         label: 'ui / ux',       blurb: 'App flows designed and prototyped in Figma.' }
+  // playground comes back once Hero Xoom is made: { id: 'playground', label: 'playground', blurb: 'Illustration and experiments, the fun side projects.' }
 ];
 
 ;
@@ -1105,7 +1109,7 @@ window.CATEGORIES = [
   // ---------- Skills wheel: a ring of segments, only the top half shows ----------
   var SEG_COLORS = {                                  // fill, label colour
     featured: ['#6B2138', '#F4E7D7'], motion: ['#B7D9FE', '#15293A'], interactivity: ['#15293A', '#F4E7D7'],
-    'ui-ux': ['#FFFFFF', '#6B2138'], playground: ['#111111', '#B7D9FE']
+    'ui-ux': ['#FFFFFF', '#6B2138'], playground: ['#111111', '#B7D9FE']      // playground is off the wheel for now, see CATEGORIES
   };
   var N_SEG = CATS.length * 2, STEP = 360 / N_SEG, R = 240, r = 150, NS = 'http://www.w3.org/2000/svg';
   var segCat = [];                                    // category id for each segment
